@@ -4,7 +4,7 @@
     "name": "xyzuan"
   },
   "metadata": {
-    "description": "Agent skills for financial analysis and trading — options payoff, stock correlations, market data, social media research, and generative UI.",
+    "description": "Agent skills for financial analysis and trading — options payoff, stock correlations, market data, external data providers, and generative UI.",
     "version": "12.0.0"
   },
   "plugins": [
@@ -15,15 +15,9 @@
       "version": "12.0.0"
     },
     {
-      "name": "finance-social-readers",
-      "source": "./plugins/social-readers",
-      "description": "Read-only social media and research feeds — Twitter/X, Discord, LinkedIn, Telegram, Y Combinator, plus a generic opencli fallback covering 100+ finance/research sources.",
-      "version": "12.0.0"
-    },
-    {
       "name": "finance-data-providers",
       "source": "./plugins/data-providers",
-      "description": "External API data — sentiment via Adanos, Fintel short-interest/ownership intelligence, Hormuz Strait monitoring, the TradingView desktop reader, and a Hyperliquid perp/spot reader.",
+      "description": "External API data — sentiment via Adanos, Fintel short-interest/ownership intelligence, Hormuz Strait monitoring, and a Hyperliquid perp/spot reader.",
       "version": "12.0.0"
     },
     {

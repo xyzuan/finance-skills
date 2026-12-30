@@ -2,7 +2,7 @@
 
 **Ask your AI agent about markets in plain English, and have it work from real data and established methods.**
 
-Finance Skills is a set of 24 skills for AI agents such as Claude Code, OpenAI Codex, and Orca. A skill is a folder of instructions, and sometimes code, that your agent loads when your question calls for it. These teach it where to get market data, how to run an analysis correctly, and which data traps to avoid. You don't call an API or learn commands: install the skills, then ask.
+Finance Skills is a set of 17 skills for AI agents such as Claude Code, OpenAI Codex, and Orca. A skill is a folder of instructions, and sometimes code, that your agent loads when your question calls for it. These teach it where to get market data, how to run an analysis correctly, and which data traps to avoid. You don't call an API or learn commands: install the skills, then ask.
 
 > [!NOTE]
 > Forked and adapted from [`himself65/finance-skills`](https://github.com/himself65/finance-skills) (MIT License) for personal-finance agent workflows on Linux with `uv` and standalone zero-dependency scripts.
@@ -23,7 +23,6 @@ Finance Skills is a set of 24 skills for AI agents such as Claude Code, OpenAI C
 | "What else drops when AMD drops?" | [stock-correlation](plugins/market-analysis/skills/stock-correlation/) | The most correlated peers, with beta and behavior on bad days |
 | "Could I sell $2M of this small cap without moving the price?" | [stock-liquidity](plugins/market-analysis/skills/stock-liquidity/) | A liquidity grade and an estimate of price impact |
 | "Does TSLA pass Minervini's trend template?" | [sepa-strategy](plugins/market-analysis/skills/sepa-strategy/) | A check of each condition, the stage, and the setup |
-| "What is fintwit saying about oil?" | [twitter-reader](plugins/social-readers/skills/twitter-reader/) | A summary of recent posts, read through your own login |
 | "Which perps have the highest funding on Hyperliquid?" | [hyperliquid-reader](plugins/data-providers/skills/hyperliquid-reader/) | Live funding rates, compared with Binance and Bybit |
 | "Should I join this startup?" | [startup-analysis](plugins/startup-tools/skills/startup-analysis/) | Separate verdicts for an investor, a job applicant, and a founder |
 
@@ -68,8 +67,7 @@ Most skills run commands and fetch live data, so they need an agent with shell a
 | Group | Good for | Requires |
 |---|---|---|
 | [Market analysis](#market-analysis-finance-market-analysis) | Valuation, earnings, options, ETFs, correlation, liquidity | `uv` and Python 3.10+. Free Yahoo Finance data, no key |
-| [Social readers](#social-readers-finance-social-readers) | Reading Twitter/X, LinkedIn, Discord, Telegram, Reddit, and more | Depends on the source: usually Node.js, a command-line tool, and your own login. YC data needs none of these |
-| [Data providers](#data-providers-finance-data-providers) | Sentiment, short interest, TradingView, Hyperliquid, Strait of Hormuz | Adanos and Fintel need API keys, and Fintel is paid. TradingView needs its macOS app. Hyperliquid needs Node.js >= 24 (standalone script, no key). Hormuz needs no key |
+| [Data providers](#data-providers-finance-data-providers) | Sentiment, short interest, Hyperliquid, Strait of Hormuz | Adanos and Fintel need API keys, and Fintel is paid. Hyperliquid needs Node.js >= 24 (standalone script, no key). Hormuz needs no key |
 | [Startup tools](#startup-tools-finance-startup-tools) | Judging a startup as an investor, employee, or founder | Web search |
 | [UI tools](#ui-tools-finance-ui-tools) | Charts, diagrams, and interactive explainers | Nothing extra. Also works on Claude.ai |
 
@@ -93,29 +91,15 @@ Stock analysis, earnings, estimates, correlations, liquidity, ETFs, options payo
 | [stock-liquidity](plugins/market-analysis/skills/stock-liquidity/) | Liquidity analysis — spreads, volume profiles, market impact, Amihud ratio |
 | [yfinance-data](plugins/market-analysis/skills/yfinance-data/) | Market data via yfinance — prices, financials, options, dividends, earnings |
 
-### Social Readers (`finance-social-readers`)
-
-Read-only social media and research feeds — Twitter/X, Discord, LinkedIn, Telegram, Y Combinator, and a generic opencli fallback for 100+ other sources.
-
-| Skill | Description |
-|---|---|
-| [discord-reader](plugins/social-readers/skills/discord-reader/) | Read-only Discord research via [opencli](https://github.com/jackwener/opencli) 1.8.8, run through `npx` because 2.x dropped Discord |
-| [linkedin-reader](plugins/social-readers/skills/linkedin-reader/) | Read-only LinkedIn feed, profiles, company pages, posts & job search via [opencli](https://github.com/jackwener/opencli) |
-| [opencli-reader](plugins/social-readers/skills/opencli-reader/) | Generic read-only fallback for 100+ [opencli](https://github.com/jackwener/opencli) adapters — Reddit, Eastmoney, Xueqiu, Bloomberg, Reuters, HackerNews, Substack, arXiv, and more |
-| [telegram-reader](plugins/social-readers/skills/telegram-reader/) | Read-only Telegram channel reader via [tdl](https://github.com/iyear/tdl) |
-| [twitter-reader](plugins/social-readers/skills/twitter-reader/) | Read-only Twitter/X research via [opencli](https://github.com/jackwener/opencli) |
-| [yc-reader](plugins/social-readers/skills/yc-reader/) | Y Combinator company data via [yc-oss/api](https://github.com/yc-oss/api) |
-
 ### Data Providers (`finance-data-providers`)
 
-External API data — sentiment via Adanos, Fintel short-interest/ownership intelligence, Hormuz Strait monitoring, TradingView data via the desktop app, and Hyperliquid perp/spot reading.
+External API data — sentiment via Adanos, Fintel short-interest/ownership intelligence, Hormuz Strait monitoring, and Hyperliquid perp/spot reading.
 
 | Skill | Description |
 |---|---|
 | [finance-sentiment](plugins/data-providers/skills/finance-sentiment/) | Stock sentiment research via Adanos Finance API — Reddit, X.com, news, Polymarket |
 | [fintel-data](plugins/data-providers/skills/fintel-data/) | [Fintel](https://fintel.io) — short interest, borrow rates, short volume, fails-to-deliver, 13F institutional ownership, insider transactions, analyst targets, calendars — via REST API or official MCP server |
 | [hormuz-strait](plugins/data-providers/skills/hormuz-strait/) | Strait of Hormuz monitoring — shipping, oil impact, insurance risk, crisis timeline |
-| [tradingview-reader](plugins/data-providers/skills/tradingview-reader/) | Read-only TradingView desktop reader — quotes, full options chains with greeks/IV, expiries, watchlists, alerts, chart state, screenshots — via [opencli](https://github.com/jackwener/opencli) + CDP |
 | [hyperliquid-reader](plugins/data-providers/skills/hyperliquid-reader/) | Read-only [Hyperliquid](https://app.hyperliquid.xyz) market-data reader — perp/spot markets, mids, funding (incl. cross-venue arb screen), order book, and candles — via a standalone Node.js CLI over the public info API |
 
 ### Startup Tools (`finance-startup-tools`)

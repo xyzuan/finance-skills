@@ -18,7 +18,7 @@ Skills are organized into plugin groups by usage; opencli plugins are separate N
 ```
 AGENTS.md                 # Agent instructions (this file); CLAUDE.md is an `@AGENTS.md` stub
 .claude-plugin/
-  marketplace.json        # Marketplace definition — lists all 5 plugins
+  marketplace.json        # Marketplace definition — lists all 4 plugins
 plugins/
   market-analysis/        # Stock analysis, earnings, correlations, options via yfinance
     plugin.json           # Portable Agent Plugins manifest + extensions.com.openai
@@ -29,10 +29,7 @@ plugins/
         README.md
         references/
         assets/           # Optional: files the skill copies or runs, such as HTML templates
-  social-readers/         # Social media research feeds (Twitter, Discord, LinkedIn, Telegram, YC)
-    plugin.json
-    skills/...
-  data-providers/         # External API data (Adanos, Fintel, Hormuz Strait, TradingView, Hyperliquid)
+  data-providers/         # External API data (Adanos, Fintel, Hormuz Strait, Hyperliquid)
     plugin.json
     skills/...
   startup-tools/          # Startup analysis
@@ -43,13 +40,12 @@ plugins/
     skills/...
 opencli-plugin.json       # Top-level opencli MONOREPO manifest — declares sub-plugins
 opencli-plugins/          # Source for opencli adapters (Node code, has tests)
-  tradingview/            # TradingView desktop reader (drives the tradingview-reader skill)
+  hyperliquid/            # Hyperliquid info-API adapter (optional opencli adapter)
     opencli-plugin.json   # Per-plugin manifest
     package.json          # Node package (type: module)
     *.js                  # one file per command (registers via cli({...}))
     lib/                  # shared helpers
     tests/                # node:test units
-  hyperliquid/            # Hyperliquid info-API adapter (optional opencli adapter)
 workspaces/               # Development workspaces (not distributed)
 .agents/plugins/          # Generated Codex marketplace (do not edit directly)
 scripts/                  # Stdlib Python metadata generation, packaging, tests, Codex smoke
@@ -94,7 +90,7 @@ Markdown documents in `references/` containing detailed API references, code tem
 
 ## Creating a new skill
 
-1. Choose the appropriate plugin group (`market-analysis`, `social-readers`, `data-providers`, `startup-tools`, or `ui-tools`)
+1. Choose the appropriate plugin group (`market-analysis`, `data-providers`, `startup-tools`, or `ui-tools`)
 2. Create `plugins/<group>/skills/<skill-name>/` directory
 3. Write `SKILL.md` with YAML frontmatter (`name`, `description`) and instructions that follow the style guidelines below
 4. Add reference files under `references/` for detailed API docs, code templates, or formulas that would bloat the main instructions
@@ -141,17 +137,16 @@ Skills are read by current Claude models, which follow instructions closely and 
 
 ## Plugin system
 
-This repo ships as a Claude Code and OpenAI Codex plugin marketplace containing 5 plugins:
+This repo ships as a Claude Code and OpenAI Codex plugin marketplace containing 4 plugins:
 
 | Plugin | Description |
 |---|---|
 | `finance-market-analysis` | Stock analysis, earnings, correlations, options via yfinance |
-| `finance-social-readers` | Social media research feeds (Twitter, Discord, LinkedIn, Telegram, YC) |
-| `finance-data-providers` | External API data (Adanos, Fintel, Hormuz Strait, TradingView desktop reader, Hyperliquid) |
+| `finance-data-providers` | External API data (Adanos, Fintel, Hormuz Strait, Hyperliquid) |
 | `finance-startup-tools` | Startup analysis frameworks |
 | `finance-ui-tools` | Generative UI design system for Claude widgets |
 
-- `.claude-plugin/marketplace.json` — marketplace listing with all 5 plugin entries.
+- `.claude-plugin/marketplace.json` — marketplace listing with all 4 plugin entries.
 - `.agents/plugins/marketplace.json` — generated native Codex marketplace, built from the plugin inventory and manifests. **Do not edit directly** — use `npm run plugins:sync`. Register with `codex plugin marketplace add xyzuan/finance-skills`, then install a group with `codex plugin add finance-market-analysis@finance-skills`.
 - `plugins/<group>/.codex-plugin/plugin.json` (and `plugins/<group>/mcp.json` for a group with bundled MCP servers) — generated Codex compatibility and portable MCP metadata. Run `npm run plugins:sync` after editing source manifests or `.mcp.json`; CI checks for drift. See `docs/codex.md` for installation and release details.
 - `plugins/<group>/plugin.json` — per-plugin manifest (name, version, keywords). Skills under `plugins/<group>/skills/` with SKILL.md frontmatter are auto-discovered by the plugin loader.
@@ -163,14 +158,14 @@ When a skill is invoked as a plugin, it is namespaced as `<plugin-name>:<skill-n
 
 ## CI/CD
 
-- **Release workflow** (`.github/workflows/release-skills.yml`): On tag push (`v*`), validates the tag against manifest versions and publishes individual skill ZIPs, five plugin ZIPs, a local marketplace ZIP, and SHA-256 checksums. `pnpm bump` synchronizes generated Codex files before committing/tagging. Prereleases do not replace the latest stable release.
+- **Release workflow** (`.github/workflows/release-skills.yml`): On tag push (`v*`), validates the tag against manifest versions and publishes individual skill ZIPs, four plugin ZIPs, a local marketplace ZIP, and SHA-256 checksums. `pnpm bump` synchronizes generated Codex files before committing/tagging. Prereleases do not replace the latest stable release.
 - **Plugin package checks** (`.github/workflows/plugin-packages.yml`): Runs `python3 scripts/package_plugins.py check`, packaging regression tests, and the release build. `npm run plugins:smoke` additionally checks the built archive through a locally installed Codex loader.
 - **Lint workflow** (`.github/workflows/skill-lint.yml`): Lints all `SKILL.md` files across all plugin groups. The linter caps `description` at 1024 chars and rejects angle brackets (`<` / `>`).
 - **opencli plugin tests** (`.github/workflows/opencli-plugin-test.yml`): Walks `opencli-plugins/*/` and runs `npm test` for each plugin that has a `package.json` and `tests/*.test.js`. Pure-JS unit tests only — wire-level integration (CDP attach, scanner endpoints) is out of scope and must be PoC-verified against a real desktop app.
 
 ## opencli plugins
 
-This repo ships custom opencli adapters under `opencli-plugins/` (`tradingview`, which drives `tradingview-reader`, and `hyperliquid`, an optional opencli adapter) declared by the top-level `opencli-plugin.json`. Note that the `hyperliquid-reader` skill itself ships a zero-dependency standalone Node.js CLI (`scripts/hyperliquid.mjs`) and does not require opencli.
+This repo also retains an optional opencli adapter (`opencli-plugins/hyperliquid/`) declared by the top-level `opencli-plugin.json`. Note that the `hyperliquid-reader` skill itself ships a zero-dependency standalone Node.js CLI (`scripts/hyperliquid.mjs`) and does not require opencli.
 
 ### Layout
 
@@ -194,13 +189,13 @@ mkdir -p ~/.opencli/clis
 opencli adapter check <name>
 ```
 
-On 1.x the command is `opencli plugin install github:xyzuan/finance-skills/<name>`. opencli 2.x prints JSON by default, wrapped as `{"ok":true,"data":[...]}`. It also removed the Electron desktop adapters, which is why `discord-reader` runs a pinned 1.8.8 through `npx`.
+On 1.x the command is `opencli plugin install github:xyzuan/finance-skills/<name>`. opencli 2.x prints JSON by default, wrapped as `{"ok":true,"data":[...]}`.
 
 ### Authoring a new opencli plugin
 
 1. Create `opencli-plugins/<name>/` with `opencli-plugin.json`, `package.json`, and at least one command file.
 2. Each command file imports `cli, Strategy` from `@jackwener/opencli/registry` and calls `cli({...})` at module top level.
-3. Use `Strategy.PUBLIC` + `browser: false` for pure HTTP, and also for desktop apps, where the adapter attaches over CDP itself as `tradingview/lib/cdp.js` does.
+3. Use `Strategy.PUBLIC` + `browser: false` for pure HTTP endpoints.
 4. Add the new sub-plugin to the top-level `opencli-plugin.json` `plugins` map.
 5. Tests for pure helpers belong in `tests/` and should pass with `npm test`.
 
