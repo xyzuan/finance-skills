@@ -1,6 +1,6 @@
 {
   "name": "finance-data-providers",
-  "description": "External API data — sentiment via Adanos, Fintel short-interest/ownership intelligence, Hormuz Strait monitoring, and a Hyperliquid perp/spot reader.",
+  "description": "External API data — sentiment via Adanos, Fintel short-interest/ownership intelligence, Hormuz Strait monitoring, the TradingView desktop reader, and a Hyperliquid perp/spot reader.",
   "version": "12.0.0",
   "author": {
     "name": "xyzuan"
@@ -19,6 +19,11 @@
     "geopolitical",
     "oil",
     "data-provider",
+    "tradingview",
+    "screener",
+    "futures",
+    "options",
+    "opencli",
     "hyperliquid",
     "perps",
     "funding",
@@ -28,7 +33,7 @@
   "interface": {
     "displayName": "Finance Data Providers",
     "shortDescription": "Market data and sentiment",
-    "longDescription": "External API data — sentiment via Adanos, Fintel short-interest/ownership intelligence, Hormuz Strait monitoring, and a Hyperliquid perp/spot reader.",
+    "longDescription": "External API data — sentiment via Adanos, Fintel short-interest/ownership intelligence, Hormuz Strait monitoring, the TradingView desktop reader, and a Hyperliquid perp/spot reader.",
     "developerName": "xyzuan",
     "category": "Productivity",
     "websiteURL": "https://github.com/xyzuan/finance-skills",

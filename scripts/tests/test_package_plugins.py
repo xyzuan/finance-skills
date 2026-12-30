@@ -39,7 +39,7 @@ class PackageTests(unittest.TestCase):
 
     def test_generated_metadata_is_current(self):
         plugins = packages.sync(self.root, check=True)
-        self.assertEqual(len(plugins), 4)
+        self.assertEqual(len(plugins), 5)
         marketplace = packages.read_json(self.root / packages.MARKETPLACE)
         for entry in marketplace["plugins"]:
             plugin_root = self.root / entry["source"]["path"]

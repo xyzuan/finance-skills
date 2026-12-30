@@ -17,6 +17,18 @@
       "category": "Productivity"
     },
     {
+      "name": "finance-social-readers",
+      "source": {
+        "source": "local",
+        "path": "./plugins/social-readers"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    },
+    {
       "name": "finance-data-providers",
       "source": {
         "source": "local",

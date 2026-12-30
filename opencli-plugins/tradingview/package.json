@@ -1,0 +1,25 @@
+{
+  "name": "@xyzuan/opencli-plugin-tradingview",
+  "version": "0.2.0",
+  "description": "Read-only opencli adapter for the TradingView desktop macOS app — quotes, options chains with greeks/IV, expiries, screener (stocks/crypto/forex/futures/bonds), news, alerts, watchlists, search, chart state, screenshots — via CDP.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "peerDependencies": {
+    "@jackwener/opencli": ">=1.8.0"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "xyzuan"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xyzuan/finance-skills.git",
+    "directory": "opencli-plugins/tradingview"
+  }
+}
