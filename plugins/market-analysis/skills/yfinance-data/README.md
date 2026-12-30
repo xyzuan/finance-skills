@@ -26,8 +26,7 @@ Retrieves a wide range of financial data from Yahoo Finance, including:
 
 ## Prerequisites
 
-- Python 3.10+
-- The skill auto-installs `yfinance` via pip if not already present
+- `uv` (runs Python 3.10+ with `yfinance` ephemerally via `uv run --with yfinance`)
 
 ## Platform
 
@@ -37,10 +36,10 @@ Agents that can run Python with network access to Yahoo Finance (Claude Code, Co
 
 ```bash
 # Choose finance-market-analysis when prompted.
-npx plugins add himself65/finance-skills
+npx plugins add xyzuan/finance-skills
 
 # Or install just this skill
-npx skills add himself65/finance-skills --skill yfinance-data
+npx skills add xyzuan/finance-skills --skill yfinance-data
 ```
 
 See the [main README](../../../../README.md) for more installation options.

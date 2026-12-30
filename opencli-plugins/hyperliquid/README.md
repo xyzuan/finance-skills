@@ -2,7 +2,7 @@
 
 Read-only [opencli](https://github.com/jackwener/opencli) adapter for **[Hyperliquid](https://app.hyperliquid.xyz)**, the on-chain perps/spot DEX. Exposes perp + spot market data — markets, mid prices, L2 order book, OHLCV candles, funding history, and a cross-venue funding-arb screen — all from Hyperliquid's **public info API**. No API key, no wallet, no login.
 
-This adapter lives inside the [`himself65/finance-skills`](https://github.com/himself65/finance-skills) monorepo and works with opencli 2.x as a local adapter directory.
+This adapter lives inside the [`xyzuan/finance-skills`](https://github.com/xyzuan/finance-skills) monorepo and works with opencli 2.x as a local adapter directory.
 
 ## Install
 
@@ -15,13 +15,13 @@ Then link the adapter. The link step is skipped if `~/.opencli/clis/hyperliquid`
 
 ```bash
 REPO=~/.opencli/finance-skills
-if [ -d "$REPO/.git" ]; then git -C "$REPO" pull --ff-only; else git clone --depth 1 https://github.com/himself65/finance-skills.git "$REPO"; fi
+if [ -d "$REPO/.git" ]; then git -C "$REPO" pull --ff-only; else git clone --depth 1 https://github.com/xyzuan/finance-skills.git "$REPO"; fi
 mkdir -p ~/.opencli/clis
 [ -e ~/.opencli/clis/hyperliquid ] || ln -s "$REPO/opencli-plugins/hyperliquid" ~/.opencli/clis/hyperliquid
 opencli adapter check hyperliquid
 ```
 
-On opencli 1.x, use `opencli plugin install github:himself65/finance-skills/hyperliquid` instead; 2.x removed that command and ignores plugins installed with it.
+On opencli 1.x, use `opencli plugin install github:xyzuan/finance-skills/hyperliquid` instead; 2.x removed that command and ignores plugins installed with it.
 
 **No further setup.** Every command hits `https://api.hyperliquid.xyz/info` directly — no API key, no auth, no cookies, no running app.
 

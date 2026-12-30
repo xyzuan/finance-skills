@@ -17,7 +17,7 @@ Deep-dive into analyst estimates and revision trends for any stock using Yahoo F
 ## Prerequisites
 
 - Python 3.10+
-- `yfinance` (auto-installed if missing)
+- `uv` (runs Python 3.10+ ephemerally via `uv run --with yfinance --with pandas`)
 
 ## Platform
 

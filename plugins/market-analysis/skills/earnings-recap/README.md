@@ -17,7 +17,7 @@ Generate a post-earnings analysis for any stock using Yahoo Finance data.
 ## Prerequisites
 
 - Python 3.10+
-- `yfinance` (auto-installed if missing)
+- `uv` (runs Python 3.10+ ephemerally via `uv run --with yfinance --with pandas`)
 
 ## Platform
 

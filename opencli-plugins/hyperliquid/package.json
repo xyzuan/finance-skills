@@ -1,5 +1,5 @@
 {
-  "name": "@himself65/opencli-plugin-hyperliquid",
+  "name": "@xyzuan/opencli-plugin-hyperliquid",
   "version": "0.2.0",
   "description": "Read-only opencli adapter for Hyperliquid's public info API — perp/spot markets, mids, L2 order book, candles, funding history, and a cross-venue funding-arb screen. Market data only, no API key.",
   "type": "module",
@@ -15,11 +15,11 @@
   },
   "license": "MIT",
   "author": {
-    "name": "himself65"
+    "name": "xyzuan"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/himself65/finance-skills.git",
+    "url": "https://github.com/xyzuan/finance-skills.git",
     "directory": "opencli-plugins/hyperliquid"
   }
 }

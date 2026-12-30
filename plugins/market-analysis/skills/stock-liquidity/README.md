@@ -23,8 +23,7 @@ All platforms (CLI + Claude.ai with code execution enabled)
 
 ## Prerequisites
 
-- Python 3.10+
-- `yfinance`, `pandas`, `numpy` (auto-installed if missing)
+- `uv` (runs Python 3.10+ ephemerally via `uv run --with yfinance --with pandas --with numpy`)
 
 ## Sub-Skills
 

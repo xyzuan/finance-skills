@@ -44,7 +44,7 @@ Without a rating, use the script's excess return over the S&P 500 as a proxy and
 
 ## Compute the conditions
 
-Checked on yfinance 1.9.0, 2026-12-26.
+Checked on yfinance 1.9.0, 2026-12-26. Run via `uv run --with yfinance --with pandas python3 - <<'PY' ... PY`:
 
 ```python
 import yfinance as yf

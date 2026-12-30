@@ -34,10 +34,10 @@ Works on **Claude.ai** and the Claude desktop app with the built-in `show_widget
 
 ```bash
 # Choose finance-ui-tools when prompted.
-npx plugins add himself65/finance-skills
+npx plugins add xyzuan/finance-skills
 
 # Or install just this skill
-npx skills add himself65/finance-skills --skill generative-ui
+npx skills add xyzuan/finance-skills --skill generative-ui
 ```
 
 See the [main README](../../../../README.md) for more installation options.

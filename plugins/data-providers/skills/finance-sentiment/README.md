@@ -44,10 +44,10 @@ Works on agents with shell access and outbound HTTP (Claude Code, Codex, and sim
 
 ```bash
 # Choose finance-data-providers when prompted.
-npx plugins add himself65/finance-skills
+npx plugins add xyzuan/finance-skills
 
 # Or install just this skill
-npx skills add himself65/finance-skills --skill finance-sentiment
+npx skills add xyzuan/finance-skills --skill finance-sentiment
 ```
 
 See the [main README](../../../../README.md) for more installation options.

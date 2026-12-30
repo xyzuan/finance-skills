@@ -38,7 +38,7 @@ hist = ticker.history(period="1mo")                            # daily
 hist = ticker.history(start="2025-01-01", end="2026-01-01")    # end is exclusive
 hist = ticker.history(period="1y", interval="1wk")
 hist = ticker.history(period="5d", interval="5m", prepost=True)  # prepost only affects intraday intervals
-hist = ticker.history(period="1mo", repair=True)               # needs scipy: pip install "yfinance[repair]"
+hist = ticker.history(period="1mo", repair=True)               # needs scipy: uv run --with "yfinance[repair]"
 ```
 
 Periods: `1d`, `5d`, `1mo`, `3mo`, `6mo`, `1y`, `2y`, `5y`, `10y`, `ytd`, `max`; other counts such as `7mo` also work.

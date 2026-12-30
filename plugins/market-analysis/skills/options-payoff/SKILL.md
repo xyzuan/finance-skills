@@ -14,8 +14,6 @@ description: >
 
 # Options Payoff Curve Skill
 
-If your host has not already executed the shell probes below (for example, in Codex), run the commands inside the `!` wrappers with its shell tool before choosing a setup path. Use the actual output; if shell access is unavailable, report that limitation.
-
 Produces an interactive chart with the P&L at expiry (dashed gray), the Black-Scholes P&L now (solid blue), sliders for every input, and live max profit, max loss, breakeven, and P&L at spot. The math and controls are already written and tested in `assets/payoff-widget.html`; the work is mapping the position onto its `P` object correctly.
 
 ---
@@ -32,14 +30,20 @@ Produces an interactive chart with the P&L at expiry (dashed gray), the Black-Sc
 | Expiry | Date in title, converted to days from today | 30 DTE |
 | Spot | Current underlying price shown | Live quote; middle strike only if no quote is available |
 | IV | Greeks panel | Solve it from the option's current price with `impliedVol()` in the widget's engine; else 20% for an index, and say it is assumed |
-| Risk-free rate | — | 13-week T-bill from the probe; else 4.3% (T-bill yield on 2026-12-24) |
+| Risk-free rate | — | Live 13-week T-bill (`^IRX`) from yfinance; else 4.3% (T-bill yield on 2026-12-24) |
 
-**Spot for screenshots**: broker screenshots often omit the underlying's price or show it far from the strikes, so don't read it off the strike labels. Use the price shown, else a live quote (the probe below for SPX, yfinance for other underlyings). If you fall back to the middle strike, tell the user.
+**Spot for screenshots**: broker screenshots often omit the underlying's price or show it far from the strikes, so don't read it off the strike labels. Use the price shown, else fetch a live quote via `uv run --with yfinance` (below for SPX/T-bill, or substitute the ticker). If you fall back to the middle strike, tell the user.
 
-**Current SPX and T-bill yield (last close or live):**
+**Fetch current SPX spot and 13-week T-bill yield (last close or live):**
+
+```bash
+uv run --with yfinance python3 -c "import yfinance as yf
+for name, sym in (('SPX', '^GSPC'), ('13-week T-bill %', '^IRX')):
+    h = yf.Ticker(sym).history(period='5d')['Close'].dropna()
+    print(name, round(float(h.iloc[-1]), 2), h.index[-1].date())"
 ```
-!`python3 -c "exec('try:\n import yfinance as yf\n for n,t in ((\'SPX\',\'^GSPC\'),(\'13-week T-bill %\',\'^IRX\')):\n  h=yf.Ticker(t).history(period=\'5d\').Close\n  print(n, round(h.iloc[-1],2), h.index[-1].date())\nexcept Exception:\n print(\'QUOTES_UNAVAILABLE\')')" 2>/dev/null || echo "QUOTES_UNAVAILABLE"`
-```
+
+If `uv` or network access is unavailable, fall back to the user's spot (or middle strike, noted) and 4.3% risk-free rate.
 
 ---
 
@@ -67,9 +71,9 @@ const P = {
 };
 ```
 
-- With `visualize:show_widget` available, call `visualize:read_me` with modules `["chart", "interactive"]` first, then pass the file's contents as `widget_code`. The file is a fragment, so it needs no `<html>` wrapper there.
-- With another inline visualization tool, use that tool's documented interface.
-- Otherwise save the filled-in file as `.html` in the workspace, open it in a browser when one is available to confirm it draws, and return a clickable file link. It loads Chart.js from cdnjs, so it needs network access.
+- **Inline visual hosts (Orca native chat visuals, or other hosts with an HTML visual renderer)**: follow the host's inline visual instructions and pass a complete HTML document containing `assets/payoff-widget.html` with the filled-in `P` object (wrapping the fragment in `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>...</body></html>`).
+- **Claude `visualize:show_widget`**: call `visualize:read_me` with modules `["chart", "interactive"]` first, then pass the fragment contents directly as `widget_code`.
+- **Standalone HTML fallback**: write the wrapped HTML document to a `.html` file in the workspace (do not assume a local `file://` preview or GUI browser is available in headless/bot environments), and compute max profit, max loss, breakevens, and P&L at spot directly by running the engine block in `node` so the text summary is always exact. The chart loads Chart.js from cdnjs, so browser rendering requires network access.
 
 Keep the engine block between `ENGINE START` and `ENGINE END` as is. It handles all legs, including T = 0 and later expiries. Slider ranges widen themselves for IV above 80% and DTE above 90.
 

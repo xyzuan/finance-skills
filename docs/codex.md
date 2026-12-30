@@ -1,31 +1,31 @@
 # OpenAI Codex installation and releases
 
-Finance Skills shares the same skill sources across Codex, Claude, and other Agent Skills clients. The five plugin roots use the portable Agent Plugins 1.0 format documented in [OpenAI's packaging guide](https://developers.openai.com/plugins/build/plugins). Generated compatibility manifests also support clients that load `.codex-plugin/plugin.json`.
+Finance Skills shares the same skill sources across Codex, Claude, and other Agent Skills clients. The four plugin roots use the portable Agent Plugins 1.0 format documented in [OpenAI's packaging guide](https://developers.openai.com/plugins/build/plugins). Generated compatibility manifests also support clients that load `.codex-plugin/plugin.json`.
 
 ## Install from GitHub
 
 With a Codex CLI that provides `codex plugin`:
 
 ```bash
-codex plugin marketplace add himself65/finance-skills
+codex plugin marketplace add xyzuan/finance-skills
 codex plugin add finance-market-analysis@finance-skills
 ```
 
 Replace `finance-market-analysis` with any group listed in the [README](../README.md). To pin a published release, add the marketplace with `--ref vX.Y.Z`, replacing `vX.Y.Z` with a tag containing this support. To refresh a tracked Git source, run `codex plugin marketplace upgrade finance-skills` and refresh/reinstall the selected plugin in your client.
 
-The desktop app can browse the **Finance Skills** source after registration. The marketplace makes all five groups available; it does not install every group automatically. If your CLI does not offer `plugin`, update the client or use the skills-only installer:
+The desktop app can browse the **Finance Skills** source after registration. The marketplace makes all four groups available; it does not install every group automatically. If your CLI does not offer `plugin`, update the client or use the skills-only installer:
 
 ```bash
-npx skills add himself65/finance-skills -a codex --skill yfinance-data
+npx skills add xyzuan/finance-skills -a codex --skill yfinance-data
 ```
 
 ## Import a release archive
 
-Download assets from [GitHub Releases](https://github.com/himself65/finance-skills/releases). Releases created before Codex packaging was added only contain individual skill ZIPs.
+Download assets from [GitHub Releases](https://github.com/xyzuan/finance-skills/releases). Releases created before Codex packaging was added only contain individual skill ZIPs.
 
 | Asset | Use |
 | --- | --- |
-| `finance-market-analysis.zip` (and the other four `finance-<group>.zip` files) | One self-contained plugin per ZIP. Select this in a client that offers plugin ZIP import. It contains the manifest, all group skills, supporting references, and MCP configuration when applicable. |
+| `finance-market-analysis.zip` (and the other three `finance-<group>.zip` files) | One self-contained plugin per ZIP. Select this in a client that offers plugin ZIP import. It contains the manifest, all group skills, supporting references, and MCP configuration when applicable. |
 | `finance-skills-marketplace.zip` | All groups plus a local marketplace. Extract it to a persistent directory, then run `codex plugin marketplace add /absolute/path/to/extracted-directory`. This is a marketplace bundle, not a single-plugin upload. |
 | `<skill-name>.zip` | Existing standalone Agent Skill format. It contains one skill and its references, with no plugin manifest or MCP setup. |
 | `SHA256SUMS` | SHA-256 checksums for every ZIP. |

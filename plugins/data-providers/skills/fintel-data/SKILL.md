@@ -14,8 +14,6 @@ description: >
 
 # Fintel Data Skill
 
-If your host has not already executed the shell probes below (for example, in Codex), run the commands inside the `!` wrappers with its shell tool before choosing a setup path. Use the actual output; if shell access is unavailable, report that limitation.
-
 Fintel ([fintel.io](https://fintel.io)) is an institutional-grade market
 intelligence platform.
 Its strongest datasets are the ones most other providers lack: **short
@@ -42,8 +40,24 @@ The skill resolves `FINTEL_API_KEY` in this order:
 2. `FINTEL_API_KEY` in `.env` in the current directory
 3. `FINTEL_API_KEY` in `.env` at the git repo root (so a worktree inherits the key from the main checkout)
 
-```
-!`if [ -n "$FINTEL_API_KEY" ]; then echo "KEY_FROM_ENV_VAR"; elif [ -f .env ] && grep -qE "^FINTEL_API_KEY=" .env; then echo "KEY_FROM_LOCAL_DOTENV:$(pwd)/.env"; else GIT_COMMON=$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null); if [ -n "$GIT_COMMON" ]; then ROOT=$(dirname "$GIT_COMMON"); if [ -f "$ROOT/.env" ] && grep -qE "^FINTEL_API_KEY=" "$ROOT/.env"; then echo "KEY_FROM_ROOT_DOTENV:$ROOT/.env"; else echo "KEY_NOT_SET"; fi; else echo "KEY_NOT_SET"; fi; fi`
+```bash
+if [ -n "$FINTEL_API_KEY" ]; then
+  echo "KEY_FROM_ENV_VAR"
+elif [ -f .env ] && grep -qE "^FINTEL_API_KEY=" .env; then
+  echo "KEY_FROM_LOCAL_DOTENV:$(pwd)/.env"
+else
+  GIT_COMMON=$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null)
+  if [ -n "$GIT_COMMON" ]; then
+    ROOT=$(dirname "$GIT_COMMON")
+    if [ -f "$ROOT/.env" ] && grep -qE "^FINTEL_API_KEY=" "$ROOT/.env"; then
+      echo "KEY_FROM_ROOT_DOTENV:$ROOT/.env"
+    else
+      echo "KEY_NOT_SET"
+    fi
+  else
+    echo "KEY_NOT_SET"
+  fi
+fi
 ```
 
 Then act on the result:

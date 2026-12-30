@@ -14,32 +14,29 @@ description: >
 
 # Stock Correlation Analysis Skill
 
-If your host has not already executed the shell probes below (for example, in Codex), run the commands inside the `!` wrappers with its shell tool before choosing a setup path. Use the actual output; if shell access is unavailable, report that limitation.
-
 Finds and analyzes correlated stocks using historical price data from Yahoo Finance via [yfinance](https://github.com/ranaroussi/yfinance). Routes to specialized sub-skills based on user intent.
 
 **Important**: This is for research and educational purposes only. Not financial advice. yfinance is not affiliated with Yahoo, Inc.
 
 ---
 
-## Step 1: Ensure Dependencies Are Available
+## Step 1: Run Python Scripts with `uv`
 
-**Current environment status:**
+Run all analysis scripts ephemerally via `uv run` — never install packages or create virtual environments in the workspace or home directory:
 
+```bash
+# Sub-Skills A, B, D (yfinance + pandas + numpy)
+uv run --with yfinance --with pandas --with numpy python3 - <<'PY'
+# ... analysis code ...
+PY
+
+# Sub-Skill C: Sector Clustering (adds scipy for hierarchical clustering)
+uv run --with yfinance --with pandas --with numpy --with scipy python3 - <<'PY'
+# ... clustering code ...
+PY
 ```
-!`python3 -c "exec('try:\n import yfinance, pandas, numpy\n print(f\'yfinance={yfinance.__version__} pandas={pandas.__version__} numpy={numpy.__version__}\')\nexcept Exception:\n print(\'DEPS_MISSING\')')"`
-```
 
-If `DEPS_MISSING`, install required packages before running any code:
-
-```python
-import subprocess, sys
-subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "yfinance", "pandas", "numpy"])
-```
-
-If pip refuses with `externally-managed-environment` (Homebrew and most Linux system Pythons), create a virtual environment with `python3 -m venv`, install there, and run the scripts with its Python.
-
-If all dependencies are already installed, skip the install step and proceed directly.
+If `uv` or outbound network access is unavailable, report that limitation instead of running `pip install`.
 
 ---
 

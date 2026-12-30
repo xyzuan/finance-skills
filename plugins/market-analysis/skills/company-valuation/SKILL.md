@@ -14,8 +14,6 @@ description: >
 
 # Company Valuation
 
-If your host has not already executed the shell probes below (for example, in Codex), run the commands inside the `!` wrappers with its shell tool before choosing a setup path. Use the actual output; if shell access is unavailable, report that limitation.
-
 Triangulates intrinsic value via three methods, then blends them to an implied share price:
 
 1. **DCF** — FCFF projection, discount at WACC, terminal value.
@@ -28,27 +26,19 @@ Always present a WACC × terminal-growth sensitivity table and Bull/Base/Bear sc
 
 ---
 
-## Step 1: Detection Flow
+## Step 1: Fetch Live Risk-Free Rate via `uv`
 
-**Environment status:**
+Run all Python scripts ephemerally with `uv run --with yfinance --with pandas --with numpy python3 ...` — never install packages or create virtual environments in the workspace or home directory.
 
-```
-!`python3 -c "exec('try:\n import yfinance, numpy, pandas\n print(\'YFIN_OK\')\nexcept Exception:\n print(\'YFIN_MISSING\')')"`
-```
+Fetch the live 10-year US Treasury yield (`^TNX`) for `RF` in Step 3:
 
-```
-!`python3 -c "exec('try:\n import yfinance as yf\n t=yf.Ticker(\'^TNX\')\n p=t.history(period=\'5d\')[\'Close\'].dropna().iloc[-1]\n print(f\'RF_10Y={p/100:.4f}\')\nexcept Exception:\n print(\'RF_FETCH_FAIL\')')"`
+```bash
+uv run --with yfinance python3 -c "import yfinance as yf; p = yf.Ticker('^TNX').history(period='5d')['Close'].dropna().iloc[-1]; print(f'RF_10Y={p/100:.4f}')"
 ```
 
-**Decision tree:**
-
-| Condition | Method path |
-|---|---|
-| `YFIN_OK` | **Path A** (primary): yfinance for financials + peer multiples |
-| `YFIN_MISSING` | **Path B**: pip-install yfinance, then Path A. `python3 -m pip install -q yfinance numpy pandas`. If pip refuses with `externally-managed-environment` (Homebrew and most Linux system Pythons), create a virtual environment with `python3 -m venv`, install there, and run the scripts with its Python. |
-| `RF_FETCH_FAIL` | Use the dated fallback in `references/wacc_erp_rates.md` and note the stale risk-free rate in output |
-
-If `RF_10Y=` printed, that value is `RF` in Step 3.
+- If `RF_10Y=...` prints, use that decimal value as `RF` in Step 3.
+- If the fetch fails or returns empty data, fall back to the dated risk-free rate in `references/wacc_erp_rates.md` and note that the risk-free rate is a fallback.
+- If `uv` or network access is unavailable, report that limitation.
 
 ---
 
@@ -94,7 +84,7 @@ See `references/wacc_erp_rates.md` for current risk-free rates, ERP tables, and 
 
 ## Step 3: Pull Data
 
-Steps 3, 4, 5, and 7 are one script; run them together. Set the five inputs at the top.
+Steps 3, 4, 5, and 7 are one script; run them together via `uv run --with yfinance --with pandas --with numpy python3 - <<'PY' ... PY`. Set the five inputs at the top.
 
 ```python
 import numpy as np, pandas as pd, yfinance as yf

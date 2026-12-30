@@ -28,7 +28,7 @@ All (works on Claude Code, Claude.ai, and other agents)
 
 ## Setup
 
-No special setup required. Works best with access to market data tools (yfinance) for real-time prices and fundamentals.
+No special setup required. Run the included `yfinance` scripts ephemerally with `uv run --with yfinance --with pandas python3 ...`.
 
 ## Reference Files
 

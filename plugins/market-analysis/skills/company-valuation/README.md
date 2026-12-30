@@ -17,16 +17,15 @@ Estimate the intrinsic value of a public company via DCF, relative (peer multipl
 
 ## Prerequisites
 
-- Python 3.10+
-- `yfinance`, `numpy`, `pandas` (auto-installed if missing)
+- `uv` (runs Python 3.10+ ephemerally via `uv run --with yfinance --with pandas --with numpy`)
 
 ## Platform
 
-CLI-based agents (Claude Code). Requires shell + pip.
+CLI-based agents (Claude Code, Codex, Orca). Requires shell + `uv` + network access.
 
 ## Setup
 
-No authentication required. First run will auto-install dependencies.
+No authentication or package installation required. Scripts execute ephemerally via `uv run`.
 
 ## Reference Files
 

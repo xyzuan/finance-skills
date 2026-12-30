@@ -30,10 +30,10 @@ Works on **Claude Code** and other CLI-based agents (web search required). May w
 
 ```bash
 # Choose finance-startup-tools when prompted.
-npx plugins add himself65/finance-skills
+npx plugins add xyzuan/finance-skills
 
 # Or install just this skill
-npx skills add himself65/finance-skills --skill startup-analysis
+npx skills add xyzuan/finance-skills --skill startup-analysis
 ```
 
 See the [main README](../../../../README.md) for more installation options.

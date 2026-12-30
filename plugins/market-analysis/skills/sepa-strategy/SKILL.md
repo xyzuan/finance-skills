@@ -43,7 +43,7 @@ Collect the following data for the stock. Use yfinance or any available market d
 | RS rating or 12-month relative performance vs S&P 500 | Relative strength |
 | Price history for pattern recognition | VCP / chart pattern analysis |
 
-Compute the moving averages, 200MA slope, 52-week range, volume ratio, and relative performance in code; `references/trend-template.md` has a tested yfinance script. For quarterly EPS growth and acceleration, use the method in `references/fundamentals.md`: yfinance's quarterly statements hold only about five quarters, which gives one year-over-year growth rate and cannot show acceleration.
+Compute the moving averages, 200MA slope, 52-week range, volume ratio, and relative performance in code using `uv run --with yfinance --with pandas python3 - <<'PY' ... PY` (never install packages or create venvs in the workspace/home directory); `references/trend-template.md` has a tested yfinance script. For quarterly EPS growth and acceleration, use the method in `references/fundamentals.md`: yfinance's quarterly statements hold only about five quarters, which gives one year-over-year growth rate and cannot show acceleration.
 
 If certain data is unavailable, note it and proceed with what you have. The RS rating is a proprietary percentile, so without a source for it report condition 8 as Unknown with the performance-versus-S&P 500 proxy; do not turn the proxy into a percentile.
 

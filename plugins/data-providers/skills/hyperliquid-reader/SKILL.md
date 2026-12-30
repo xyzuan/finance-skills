@@ -1,56 +1,39 @@
 ---
 name: hyperliquid-reader
 description: >
-  Read Hyperliquid (app.hyperliquid.xyz) perp and spot market data through opencli and
-  Hyperliquid's public info API: mark, oracle, and mid prices, 24h change, funding
-  rates (hourly and annualized APR), open interest, volume, the L2 order book, OHLCV
-  candles, funding history, and cross-venue funding comparisons (Hyperliquid vs
-  Binance vs Bybit) for funding arbitrage. Covers crypto perps, spot pairs such as
-  HYPE/USDC, and builder-dex (HIP-3) perps on stocks, indices, and commodities such
-  as xyz:NVDA or xyz:GOLD. Use this skill whenever the user mentions Hyperliquid (HL,
-  HL DEX, hyperliquid.xyz) or asks about its perps, spot, funding, open interest,
-  order book, or candles. Read-only market data: no
+  Read Hyperliquid (app.hyperliquid.xyz) perp and spot market data through a standalone
+  zero-dependency Node.js CLI against Hyperliquid's public info API: mark, oracle, and
+  mid prices, 24h change, funding rates (hourly and annualized APR), open interest,
+  volume, the L2 order book, OHLCV candles, funding history, and cross-venue funding
+  comparisons (Hyperliquid vs Binance vs Bybit) for funding arbitrage. Covers crypto
+  perps, spot pairs such as HYPE/USDC, and builder-dex (HIP-3) perps on stocks,
+  indices, and commodities such as xyz:NVDA or xyz:GOLD. Use this skill whenever the
+  user mentions Hyperliquid (HL, HL DEX, hyperliquid.xyz) or asks about its perps,
+  spot, funding, open interest, order book, or candles. Read-only market data: no
   account, order, or transfer operations.
 ---
 
 # Hyperliquid Reader (Read-Only)
 
-If your host has not already executed the shell probes below (for example, in Codex), run the commands inside the `!` wrappers with its shell tool before choosing a setup path. Use the actual output; if shell access is unavailable, report that limitation.
+Reads [Hyperliquid](https://app.hyperliquid.xyz) — the on-chain perps/spot DEX — for market data using the bundled standalone Node.js CLI at `scripts/hyperliquid.mjs` (Node.js >= 24, zero external dependencies).
 
-Reads [Hyperliquid](https://app.hyperliquid.xyz) — the on-chain perps/spot DEX — for market data via [opencli](https://github.com/jackwener/opencli) and the `hyperliquid` adapter in this repo's [`opencli-plugins/hyperliquid`](https://github.com/himself65/finance-skills/tree/main/opencli-plugins/hyperliquid) tree, which is not built into opencli.
+**This skill is read-only and market-data only.** It reads Hyperliquid's fully public info API for analysis: market tables, funding, order book, and candles. It does NOT read individual accounts, place/modify/cancel orders, or move funds. The script exposes no write endpoint, so don't look for workarounds.
 
-**This skill is read-only and market-data only.** It reads Hyperliquid's fully public info API for analysis: market tables, funding, order book, and candles. It does NOT read individual accounts, place/modify/cancel orders, or move funds. The adapter exposes no write endpoint, so don't look for workarounds.
-
-**How it works**: every command reads `POST https://api.hyperliquid.xyz/info` and normalizes the response. **No API key, no wallet, no login, no running app** — the info API is public.
+**How it works**: every command sends `POST https://api.hyperliquid.xyz/info` and normalizes the response. **No API key, no wallet, no login, no global packages, no running app** — the info API is public.
 
 ---
 
-## Step 1: Ensure opencli + Adapter Are Installed and Ready
+## Step 1: Verify the Standalone CLI
 
-**Current environment status:**
-
-```
-!`command -v opencli >/dev/null 2>&1 && opencli hyperliquid markets --coin BTC -f json 2>&1 | head -c 300 || echo "NOT_INSTALLED"`
-```
-
-Read the output:
-
-- **A BTC row** (`"coin":"BTC"`): ready, go to Step 2.
-- **`NOT_INSTALLED`**: install opencli 2.x with `npm install -g @jackwener/opencli` (Node.js 24 or later), then link the adapter.
-- **`Unknown command: hyperliquid`**: link the adapter (below).
-- **`fetch failed`, or `hyperliquid info 4xx/5xx`**: no network, rate limiting (429), or an API outage. Wait a few seconds and retry once.
-
-### Link the adapter
+Run the bundled CLI from this skill's directory (or pass the full path to `scripts/hyperliquid.mjs`):
 
 ```bash
-REPO=~/.opencli/finance-skills
-if [ -d "$REPO/.git" ]; then git -C "$REPO" pull --ff-only; else git clone --depth 1 https://github.com/himself65/finance-skills.git "$REPO"; fi
-mkdir -p ~/.opencli/clis
-[ -e ~/.opencli/clis/hyperliquid ] || ln -s "$REPO/opencli-plugins/hyperliquid" ~/.opencli/clis/hyperliquid
-opencli adapter check hyperliquid
+node scripts/hyperliquid.mjs markets --coin BTC -f json
 ```
 
-The link is skipped when `~/.opencli/clis/hyperliquid` already exists. No auth or launch step is needed. On opencli 1.x, use `opencli plugin install github:himself65/finance-skills/hyperliquid` instead; 2.x removed that command and ignores plugins installed with it.
+- **A BTC row** (`"coin": "BTC"`): ready, proceed to Step 2.
+- **Node version error**: requires Node.js 24+ (for built-in `fetch` and ESM).
+- **`fetch failed`, or `hyperliquid info 4xx/5xx`**: no network, rate limiting (429), or an API outage. Wait a few seconds and retry once.
 
 ---
 
@@ -58,15 +41,15 @@ The link is skipped when `~/.opencli/clis/hyperliquid` already exists. No auth o
 
 | User Request | Command | Key Flags |
 |---|---|---|
-| Perp markets overview / top by volume | `opencli hyperliquid markets` | `--sort`, `--limit`, `--coin` |
-| Stock, index, commodity perps | `opencli hyperliquid markets --dex xyz` | same |
-| One perp's price + funding + OI | `opencli hyperliquid markets --coin BTC` | — |
-| Spot pairs overview | `opencli hyperliquid spot-markets` | `--sort`, `--limit`, `--pair` |
-| All current mid prices | `opencli hyperliquid mids` | `--coin <substring>` |
-| Order book for a coin | `opencli hyperliquid book --coin ETH` | `--depth`, `--n-sig-figs` |
-| OHLCV candles | `opencli hyperliquid candles --coin BTC --interval 1h` | `--limit` |
-| Historical funding for a coin | `opencli hyperliquid funding-history --coin BTC` | `--hours`, `--limit` |
-| Funding arb: HL vs Binance vs Bybit | `opencli hyperliquid funding-compare` | `--coin`, `--sort`, `--limit` |
+| Perp markets overview / top by volume | `node scripts/hyperliquid.mjs markets` | `--sort`, `--limit`, `--coin` |
+| Stock, index, commodity perps | `node scripts/hyperliquid.mjs markets --dex xyz` | same |
+| One perp's price + funding + OI | `node scripts/hyperliquid.mjs markets --coin BTC` | — |
+| Spot pairs overview | `node scripts/hyperliquid.mjs spot-markets` | `--sort`, `--limit`, `--pair` |
+| All current mid prices | `node scripts/hyperliquid.mjs mids` | `--coin <substring>`, `--limit` |
+| Order book for a coin | `node scripts/hyperliquid.mjs book --coin ETH` | `--depth`, `--n-sig-figs` |
+| OHLCV candles | `node scripts/hyperliquid.mjs candles --coin BTC --interval 1h` | `--limit` |
+| Historical funding for a coin | `node scripts/hyperliquid.mjs funding-history --coin BTC` | `--hours`, `--limit` |
+| Funding arb: HL vs Binance vs Bybit | `node scripts/hyperliquid.mjs funding-compare` | `--coin`, `--sort`, `--limit` |
 
 ---
 
@@ -75,10 +58,10 @@ The link is skipped when `~/.opencli/clis/hyperliquid` already exists. No auth o
 ### General pattern
 
 ```bash
-opencli hyperliquid markets --sort fundingAprPct --limit 15 -f json
-opencli hyperliquid funding-compare --sort hlVsBinancePct --limit 20 -f md
-opencli hyperliquid candles --coin BTC --interval 4h --limit 50 -f csv
-opencli hyperliquid book --coin ETH --depth 5 -f json
+node scripts/hyperliquid.mjs markets --sort fundingAprPct --limit 15 -f json
+node scripts/hyperliquid.mjs funding-compare --sort hlVsBinancePct --limit 20 -f md
+node scripts/hyperliquid.mjs candles --coin BTC --interval 4h --limit 50 -f csv
+node scripts/hyperliquid.mjs book --coin ETH --depth 5 -f table
 ```
 
 ### Key rules
@@ -86,10 +69,10 @@ opencli hyperliquid book --coin ETH --depth 5 -f json
 1. **Symbols**: main-dex perps are bare names (`BTC`, `HYPE`, `kPEPE`). Builder-dex perps are `dex:COIN` (`xyz:NVDA`). Spot pairs are `BASE/USDC` (`HYPE/USDC`). `book` and `candles` accept all three; `funding-history` accepts perps only. Case does not matter. Bitcoin and Ethereum spot trade as the bridged tokens `UBTC/USDC` and `UETH/USDC`.
 2. **`markets` is the default lens for "how is X / the market doing"** — it carries mark/oracle/mid price, 24h change, hourly funding + APR, open interest (coins and notional), and 24h volume in one row per perp. Filter with `--coin` for a single asset. It covers only the main dex unless you pass `--dex` or a prefixed coin, so a stock ticker with no prefix is reported as missing; try `--coin xyz:<TICKER>` before saying Hyperliquid does not list it.
 3. **Funding is reported two ways** — `fundingHrPct` is the raw hourly rate as a percent; `fundingAprPct` annualizes it (`hourly × 24 × 365`). Lead with APR when comparing carry across assets; use the hourly figure for "what will I pay next hour".
-4. **`funding-compare` is the funding-arb screen** — it annualizes each venue with its own interval (HL hourly; Binance and Bybit 1h, 4h, or 8h depending on the coin) and reports `hlVsBinancePct` / `hlVsBybitPct` spreads. Default sort ranks by **absolute** HL-vs-Binance spread (widest dislocations first). A positive `hlVsBinancePct` means HL longs pay more than Binance longs. It has no builder-dex perps and omits delisted ones.
+4. **`funding-compare` is the funding-arb screen** — it reads Hyperliquid's `predictedFundings` endpoint, annualizes each venue with its own interval (HL hourly; Binance and Bybit 1h, 4h, or 8h depending on the coin), and reports `hlVsBinancePct` / `hlVsBybitPct` spreads. Default sort ranks by **absolute** HL-vs-Binance spread (widest dislocations first). A positive `hlVsBinancePct` means HL longs pay more than Binance longs. It has no builder-dex perps and omits delisted ones.
 5. **`book` defaults to 10 levels per side** — raise `--depth` (max 20) for more, or `--n-sig-figs 2..5` to aggregate price levels. Compute the spread/mid from the top bid and ask.
 6. **`candles` pulls the most recent `--limit` candles** of `--interval` (default `1h`, 100 candles). Valid intervals: `1m 3m 5m 15m 30m 1h 2h 4h 8h 12h 1d 3d 1w 1M`. Max 5000. The last candle is still forming. `1w` opens on Thursday and `1M` is a fixed 30-day block, so neither matches calendar periods.
-7. **Output is JSON by default** in opencli 2.x: rows are under `data` in `{"ok":true,"data":[...]}`, and a failure is `{"ok":false,"error":{...}}` with a nonzero exit code. Use `-f md`, `-f csv`, or `-f table` for bare rows.
+7. **Output is JSON by default**: rows are under `data` in `{"ok":true,"data":[...]}` and errors print to stderr with exit code 1. Pass `-f md`, `-f csv`, `-f table`, or `-f jsonl` for other formats.
 8. **`marketCap` on `spot-markets` is unreliable for bridged tokens** (`UBTC`, `UETH`, `KHYPE`, and similar): the API reports a nominal supply, not the amount bridged. Quote it only for tokens native to Hyperliquid such as HYPE or PURR.
 
 ### Output columns
@@ -120,15 +103,15 @@ opencli hyperliquid book --coin ETH --depth 5 -f json
 
 | Error | Cause | Fix |
 |---|---|---|
-| `Unknown command: hyperliquid` | Adapter not linked | Step 1 |
 | `hyperliquid info 429` | Rate limited | Wait a few seconds, then retry |
 | `hyperliquid info 5xx` | API trouble | Retry once after a wait |
-| `No perp market for coin "X"` | Wrong or unlisted symbol, or a builder-dex perp | Try `xyz:X`, or search with `opencli hyperliquid mids --coin X` |
-| `No spot pair "X"` | Pair not listed under that name | `opencli hyperliquid spot-markets --pair <BASE>` |
+| `No perp market for coin "X"` | Wrong or unlisted symbol, or a builder-dex perp | Try `xyz:X`, or search with `node scripts/hyperliquid.mjs mids --coin X` |
+| `No spot pair "X"` | Pair not listed under that name | `node scripts/hyperliquid.mjs spot-markets --pair <BASE>` |
 | `Unknown perp dex "X"` | Wrong prefix | The message lists the valid ones |
 
 ---
 
 ## Reference Files
 
+- `scripts/hyperliquid.mjs` — Standalone zero-dependency Node.js CLI
 - `references/commands.md` — Every command with all flags, output schemas, and analyst workflows (funding carry, basis/arb, spot snapshot)

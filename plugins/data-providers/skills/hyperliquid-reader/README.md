@@ -1,10 +1,10 @@
 # hyperliquid-reader
 
-Read-only Hyperliquid market-data reader via [opencli](https://github.com/jackwener/opencli) + the [`hyperliquid`](../../../../opencli-plugins/hyperliquid/) opencli adapter in this repo.
+Read-only Hyperliquid market-data reader with a bundled, zero-dependency Node.js CLI (`scripts/hyperliquid.mjs`).
 
 ## What it does
 
-Reads [Hyperliquid](https://app.hyperliquid.xyz)'s **public info API** — no API key, no wallet, no login, no scraping. Capabilities:
+Reads [Hyperliquid](https://app.hyperliquid.xyz)'s **public info API** (`POST https://api.hyperliquid.xyz/info`) — no API key, no wallet, no login, no external packages, no scraping. Capabilities:
 
 - **Perp markets** — mark/oracle/mid price, 24h change, hourly funding + annualized APR, open interest (coins + notional), and 24h volume for every perpetual, including builder-dex (HIP-3) stock, index, and commodity perps such as `xyz:NVDA`
 - **Spot markets** — pair price, 24h change, volume, circulating supply, market cap
@@ -30,27 +30,28 @@ None. Hyperliquid's `info` market-data endpoints are fully public — nothing to
 
 ## Platform
 
-Works on **Claude Code** and other CLI-based agents (any OS with Node ≥ 24). Does **not** work on Claude.ai — the sandbox restricts the network access opencli needs. Unlike the TradingView reader, there is no desktop-app or macOS dependency — it's a plain HTTP API.
+Works on **Claude Code**, **OpenAI Codex**, **Orca**, and any CLI-based agent on Linux/macOS/Windows with Node.js >= 24. Does **not** work on Claude.ai — the sandbox restricts outbound network access.
 
 ## Setup
 
 ```bash
 # Choose finance-data-providers when prompted.
-npx plugins add himself65/finance-skills
+npx plugins add xyzuan/finance-skills
 
 # Or install just this skill
-npx skills add himself65/finance-skills --skill hyperliquid-reader
+npx skills add xyzuan/finance-skills --skill hyperliquid-reader
 ```
 
 See the [main README](../../../../README.md) for more installation options.
 
 ## Prerequisites
 
-- Node.js >= 24 for `npm install -g @jackwener/opencli` and the adapter
-- opencli 2.x with the `hyperliquid` adapter linked into `~/.opencli/clis/`; Step 1 of [`SKILL.md`](SKILL.md) has the commands
+- Node.js >= 24 (uses built-in `fetch`; zero npm install required)
 
-No API key, no wallet, no launch step.
+No API key, no wallet, no global CLI install.
 
 ## Reference files
 
+- `scripts/hyperliquid.mjs` — Standalone zero-dependency Node.js CLI
+- `scripts/hyperliquid.test.mjs` — Unit tests (`node --test scripts/hyperliquid.test.mjs`)
 - `references/commands.md` — Complete market-data command reference with all flags, output schemas, and analyst workflows

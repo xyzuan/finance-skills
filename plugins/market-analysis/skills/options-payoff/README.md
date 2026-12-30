@@ -36,16 +36,16 @@ Any other structure works too: the widget sums an arbitrary list of legs.
 
 ## Platform
 
-Works on **Claude.ai** and the Claude desktop app (via the built-in `show_widget` tool). Claude Code CLI, Codex, and other hosts save the same widget as a standalone HTML file. No other skill is required.
+Works on **Orca** (inline chat visuals or standalone HTML), **Claude.ai** / Claude desktop (`show_widget`), **Claude Code**, and **OpenAI Codex**. Live quote lookup uses `uv run --with yfinance` (optional; falls back cleanly to user-supplied inputs). No other skill is required.
 
 ## Setup
 
 ```bash
 # Choose finance-market-analysis when prompted.
-npx plugins add himself65/finance-skills
+npx plugins add xyzuan/finance-skills
 
 # Or install just this skill
-npx skills add himself65/finance-skills --skill options-payoff
+npx skills add xyzuan/finance-skills --skill options-payoff
 ```
 
 See the [main README](../../../../README.md) for more installation options.

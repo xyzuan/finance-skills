@@ -13,34 +13,23 @@ description: >
 
 # Earnings Preview Skill
 
-If your host has not already executed the shell probes below (for example, in Codex), run the commands inside the `!` wrappers with its shell tool before choosing a setup path. Use the actual output; if shell access is unavailable, report that limitation.
-
 Generates a pre-earnings briefing using Yahoo Finance data via [yfinance](https://github.com/ranaroussi/yfinance). Pulls together upcoming earnings date, consensus estimates, historical accuracy, analyst sentiment, and key financial context — everything you need before an earnings call.
 
 **Important**: Data is for research and educational purposes only. Not financial advice. yfinance is not affiliated with Yahoo, Inc.
 
 ---
 
-## Step 1: Ensure yfinance Is Available
+## Step 1: Run Python Scripts with `uv`
 
-**Current environment status:**
-
-```
-!`python3 -c "exec('try:\n import yfinance\n print(\'yfinance \' + yfinance.__version__ + \' installed\')\nexcept Exception:\n print(\'YFINANCE_NOT_INSTALLED\')')"`
-```
-
-If `YFINANCE_NOT_INSTALLED`, install it. If the version is older than 1.8.0, run the same command: earlier releases lack the EPS basis (`methodology`) that Step 2 relies on.
+Run all scripts ephemerally via `uv run` — never install packages or create virtual environments in the workspace or home directory:
 
 ```bash
-python3 -m pip install -q -U yfinance
+uv run --with yfinance --with pandas python3 - <<'PY'
+# ... earnings preview code ...
+PY
 ```
 
-If pip refuses with `externally-managed-environment` (Homebrew and most Linux system Pythons), use a virtual environment and run the scripts with its Python:
-
-```bash
-python3 -m venv "${TMPDIR:-/tmp}/yfinance-venv"
-"${TMPDIR:-/tmp}/yfinance-venv/bin/pip" install -q -U yfinance
-```
+Prefer a current yfinance release (>= 1.8.0) so the EPS basis (`methodology`) field used in Step 2 is available. If `uv` or outbound network access is unavailable, report that limitation instead of running `pip install`.
 
 ---
 

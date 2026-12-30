@@ -23,9 +23,7 @@ Routes to four specialized sub-skills based on user intent:
 
 ## Prerequisites
 
-- Python 3.10+
-- The skill auto-installs `yfinance`, `pandas`, and `numpy` via pip if not already present
-- `scipy` is optional (used for hierarchical clustering in Sector Clustering sub-skill; falls back to sorting if unavailable)
+- `uv` (runs Python 3.10+ ephemerally via `uv run --with yfinance --with pandas --with numpy`, plus `--with scipy` for Sector Clustering)
 
 ## Platform
 
@@ -35,10 +33,10 @@ Works on **all platforms** (Claude Code, Claude.ai with code execution, etc.).
 
 ```bash
 # Choose finance-market-analysis when prompted.
-npx plugins add himself65/finance-skills
+npx plugins add xyzuan/finance-skills
 
 # Or install just this skill
-npx skills add himself65/finance-skills --skill stock-correlation
+npx skills add xyzuan/finance-skills --skill stock-correlation
 ```
 
 See the [main README](../../../../README.md) for more installation options.

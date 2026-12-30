@@ -25,11 +25,11 @@ Calculate the premium or discount of an ETF's market price relative to its Net A
 
 ## Platform
 
-**CLI agents only** (Claude Code, Codex, etc.) — requires Python and yfinance.
+**CLI agents only** (Claude Code, Codex, Orca) — requires `uv` and outbound network access.
 
 ## Setup
 
-No setup required. The skill auto-installs yfinance if needed.
+No setup or package installation required. Scripts run ephemerally via `uv run --with yfinance --with pandas --with numpy`.
 
 ## Sub-skills
 

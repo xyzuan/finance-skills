@@ -12,20 +12,18 @@ description: >
 
 # Finance Sentiment Skill
 
-If your host has not already executed the shell probes below (for example, in Codex), run the commands inside the `!` wrappers with its shell tool before choosing a setup path. Use the actual output; if shell access is unavailable, report that limitation.
-
 Fetches structured stock sentiment from the Adanos Finance API.
 
-This skill is read-only. It answers with normalized signals; to read the posts themselves, use the social reader skills.
+This skill is read-only. It answers with normalized signals across Reddit, X.com, financial news, and Polymarket.
 
 ---
 
 ## Step 1: Ensure the API Key Is Available
 
-**Current environment status:**
+Check whether `ADANOS_API_KEY` is set:
 
 ```bash
-!`[ -n "$ADANOS_API_KEY" ] && echo "ADANOS_API_KEY_SET" || echo "ADANOS_API_KEY_MISSING"`
+[ -n "$ADANOS_API_KEY" ] && echo "ADANOS_API_KEY_SET" || echo "ADANOS_API_KEY_MISSING"
 ```
 
 If `ADANOS_API_KEY_MISSING`, ask the user to get a key at https://adanos.com/register (there is a free plan) and set:

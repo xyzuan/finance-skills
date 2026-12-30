@@ -14,36 +14,27 @@ description: >
 
 # yfinance Data Skill
 
-If your host has not already executed the shell probes below (for example, in Codex), run the commands inside the `!` wrappers with its shell tool before choosing a setup path. Use the actual output; if shell access is unavailable, report that limitation.
-
 Fetches financial and market data from Yahoo Finance using the [yfinance](https://github.com/ranaroussi/yfinance) Python library.
 
 **Important**: yfinance is not affiliated with Yahoo, Inc. Data is for research and educational purposes.
 
 ---
 
-## Step 1: Ensure yfinance Is Available
+## Step 1: Run Python Scripts with `uv`
 
-**Current environment status:**
-
-```
-!`python3 -c "exec('try:\n import yfinance\n print(\'yfinance \' + yfinance.__version__ + \' installed\')\nexcept Exception:\n print(\'YFINANCE_NOT_INSTALLED\')')"`
-```
-
-If `YFINANCE_NOT_INSTALLED`, install it. If the version is older than 1.8.0, run the same command: Yahoo changes its endpoints often and old releases stop working.
+Never install packages into the system Python or create virtual environments in the workspace or home directory. Run all Python snippets and scripts ephemerally via `uv run`:
 
 ```bash
-python3 -m pip install -q -U "yfinance[repair]"
+uv run --with yfinance python3 -c "import yfinance as yf; print(yf.__version__)"
 ```
 
-If pip refuses with `externally-managed-environment` (Homebrew and most Linux system Pythons), use a virtual environment and run the scripts with its Python:
+For `ticker.history(..., repair=True)` (which requires `scipy`), include the `repair` extra:
 
 ```bash
-python3 -m venv "${TMPDIR:-/tmp}/yfinance-venv"
-"${TMPDIR:-/tmp}/yfinance-venv/bin/pip" install -q -U "yfinance[repair]"
+uv run --with "yfinance[repair]" python3 -c "import yfinance as yf; print(yf.__version__)"
 ```
 
-The `repair` extra adds scipy, which `history(repair=True)` needs.
+Yahoo changes its endpoints frequently, so prefer a current yfinance release (>= 1.8.0). If `uv` is unavailable, report that limitation instead of running `pip install`.
 
 ---
 
@@ -81,11 +72,15 @@ Match the user's request to one or more data categories below, then use the corr
 
 ### General pattern
 
-```python
+Run inline via heredoc with `uv run --with yfinance`:
+
+```bash
+uv run --with yfinance python3 - <<'PY'
 import yfinance as yf
 
 ticker = yf.Ticker("AAPL")
 # ... use the appropriate method from the reference
+PY
 ```
 
 ### Key rules
